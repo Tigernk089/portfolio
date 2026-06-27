@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naman Kumar — Video Editor &amp; Motion Designer</title>
+<meta name="description" content="Naman Kumar is a video editor and motion designer helping YouTube creators, podcasters and brands turn raw footage into stories people can't scroll past.">
+<meta name="author" content="Naman Kumar">
+<meta name="theme-color" content="#0A0A0B">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Naman Kumar — Video Editor & Motion Designer">
+<meta property="og:description" content="Long-form, shorts, motion graphics and commercial editing for creators and brands that need every second to earn its place.">
+<meta property="og:site_name" content="Naman Kumar">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Naman Kumar — Video Editor & Motion Designer">
+<meta name="twitter:description" content="Long-form, shorts, motion graphics and commercial editing for creators and brands that need every second to earn its place.">
+
+<!-- Favicon (inline SVG, no external file needed) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A0A0B'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%23FF4D2E'/%3E%3C/svg%3E">
+
+<!-- Fonts: progressive enhancement, full system-font fallback if offline -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LOADING SCREEN ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__mark">NK<span class="loader__dot">.</span></div>
+  <div class="loader__code" id="loaderCode">00:00:00:00</div>
+  <div class="loader__bar"><span id="loaderFill"></span></div>
+</div>
+
+<!-- ============ CUSTOM CURSOR ============ -->
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"><span id="cursorLabel"></span></div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ============ NAVBAR ============ -->
+<header class="site-head">
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <nav class="nav" aria-label="Primary">
+    <a href="#hero" class="nav__logo">NK<span>.</span></a>
+
+    <ul class="nav__links" id="navLinks">
+      <li><a href="#about" data-section="about">About</a></li>
+      <li><a href="#services" data-section="services">Services</a></li>
+      <li><a href="#work" data-section="work">Work</a></li>
+      <li><a href="#process" data-section="process">Process</a></li>
+      <li><a href="#pricing" data-section="pricing">Pricing</a></li>
+      <li><a href="#contact" data-section="contact">Contact</a></li>
+    </ul>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="icon-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" class="icon-moon"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a href="#contact" class="btn btn--primary btn--small magnetic">Start a project</a>
+      <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile fullscreen menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="mobile-menu__foot">
+      <a href="https://instagram.com/its_naman_tgr" target="_blank" rel="noopener">Instagram</a>
+      <a href="mailto:yesyesnaman18@gmail.com">Email</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <canvas class="hero__particles" id="particles" aria-hidden="true"></canvas>
+
+    <div class="monitor">
+      <div class="monitor__bar">
+        <span class="rec"><span class="rec__dot"></span>REC</span>
+        <span class="monitor__code" id="heroCode">00:00:00:00</span>
+        <span class="monitor__badge">PREVIEW</span>
+      </div>
+
+      <div class="monitor__body">
+        <p class="eyebrow" data-tc="00:00:00:00">Now editing</p>
+        <h1 class="hero__title">
+          <span class="reveal-line"><span>Naman Kumar</span></span>
+        </h1>
+        <p class="hero__role">
+          I'm a <span class="type-target" id="typeTarget">Video Editor</span><span class="type-cursor">|</span>
+        </p>
+        <p class="hero__tagline">
+          I cut footage into stories people can't scroll past — long-form, shorts and brand
+          films for creators who care about every second of retention.
+        </p>
+
+        <div class="hero__ctas">
+          <a href="#work" class="btn btn--primary magnetic">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            View showreel
+          </a>
+          <a href="#contact" class="btn btn--ghost magnetic">
+            Start a project <span class="arrow">→</span>
+          </a>
+        </div>
+
+        <div class="hero__stats">
+          <div class="hero__stat"><span class="counter" data-count="48">0</span><small>Projects cut</small></div>
+          <div class="hero__stat"><span class="counter" data-count="12" data-suffix="M+">0</span><small>Views generated</small></div>
+          <div class="hero__stat"><span class="counter" data-count="5" data-decimal="1">0</span><small>Average rating</small></div>
+        </div>
+      </div>
+
+      <div class="monitor__waveform">
+        <canvas id="waveform"></canvas>
+        <div class="monitor__scrubber"><span class="monitor__playhead"></span></div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <span>SCROLL</span>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section" id="about">
+    <div class="wrap about__grid">
+      <div class="about__media" data-reveal>
+        <div class="about__frame tilt">
+          <img src="https://picsum.photos/seed/naman-portrait/640/780" alt="Naman Kumar at his editing desk" loading="lazy">
+          <div class="about__badge"><span class="pulse-dot"></span>Available for new projects</div>
+        </div>
+      </div>
+
+      <div class="about__copy">
+        <p class="eyebrow" data-tc="00:00:42:10">About the editor</p>
+        <h2 class="section__title" data-reveal>Every cut has a reason.</h2>
+        <p class="lede" data-reveal>
+          I'm Naman — a video editor and motion designer based in India, working remotely with
+          creators and brands worldwide. For the last five years I've lived inside timelines,
+          shaping raw footage into pacing that holds attention and pays off.
+        </p>
+        <p data-reveal>
+          I started cutting wedding films, moved into long-form YouTube editing, and now split my
+          time between creator channels, podcasts and commercial work — always with one question
+          driving every decision: <em>does this cut earn the next five seconds?</em>
+        </p>
+
+        <ul class="timeline" data-reveal>
+          <li><span class="timeline__year">2019</span><span>Started editing wedding and event films</span></li>
+          <li><span class="timeline__year">2021</span><span>Moved into long-form YouTube editing</span></li>
+          <li><span class="timeline__year">2023</span><span>Specialised in retention-driven pacing for creators</span></li>
+          <li><span class="timeline__year">2025</span><span>Opened a full-service edit studio for brands</span></li>
+        </ul>
+
+        <div class="chip-row" data-reveal>
+          <span class="chip">Narrative pacing</span>
+          <span class="chip">Sound design</span>
+          <span class="chip">Color grading</span>
+          <span class="chip">Fast turnaround</span>
+          <span class="chip">Data-driven retention</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="section section--alt" id="services">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow" data-tc="00:01:18:04">Services</p>
+        <h2 class="section__title" data-reveal>What I can cut for you</h2>
+        <p class="section__sub" data-reveal>Six ways to work together — pick one, or let me run the whole post-production pipeline.</p>
+      </div>
+
+      <div class="grid grid--services">
+
+        <article class="card service-card tilt" data-reveal>
+          <div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M8 5v4"/></svg></div>
+          <h3>Long-form YouTube editing</h3>
+          <p>Full episode edits with narrative pacing, pattern interrupts and chapter-ready structure built to hold watch time.</p>
+          <span class="service-card__tag">From $150 / video</span>
+        </article>
+
+        <article class="card service-card tilt" data-reveal>
+          <div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+          <h3>Shorts &amp; Reels</h3>
+          <p>Hook-first vertical cuts for Reels, TikTok and Shorts — punchy captions, sound design and a re-watchable loop.</p>
+          <span class="service-card__tag">From $40 / clip</span>
+        </article>
+
+        <article class="card service-card tilt" data-reveal>
+          <div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 17l5-9 4 6 3-4 4 7"/></svg></div>
+          <h3>Motion graphics &amp; titles</h3>
+          <p>Kinetic typography, lower-thirds, transitions and animated explainers that feel native to your brand.</p>
+          <span class="service-card__tag">From $90 / minute</span>
+        </article>
+
+        <article class="card service-card tilt" data-reveal>
+          <div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M3 13l5-4 4 3 5-6 4 3"/></svg></div>
+          <h3>Thumbnail design</h3>
+          <p>High-CTR thumbnails tested against your channel's style — built to win the click without misleading it.</p>
+          <span class="service-card__tag">From $25 / thumbnail</span>
+        </article>
+
+        <article class="card service-card tilt" data-reveal>
+          <div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div>
+          <h3>Podcast &amp; commercial</h3>
+          <p>Multi-cam podcast episodes, highlight reels, and polished ad films for product launches and brand stories.</p>
+          <span class="service-card__tag">From $200 / episode</span>
+        </article>
+
+        <article class="card service-card tilt" data-reveal>
+          <div class="service-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+          <h3>Color &amp; sound design</h3>
+          <p>Cinematic colour grading and a full audio pass — EQ, mix, SFX and music — for footage that already exists.</p>
+          <span class="service-card__tag">From $60 / minute</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PORTFOLIO ============ -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow" data-tc="00:02:05:12">Selected work</p>
+        <h2 class="section__title" data-reveal>A few cuts worth your time</h2>
+        <p class="section__sub" data-reveal>Eight projects across long-form, shorts, motion and commercial work.</p>
+      </div>
+
+      <div class="filters" id="filters" data-reveal>
+        <button class="filter-pill is-active" data-filter="all">All</button>
+        <button class="filter-pill" data-filter="long-form">Long-form</button>
+        <button class="filter-pill" data-filter="shorts">Shorts &amp; Reels</button>
+        <button class="filter-pill" data-filter="commercial">Commercial</button>
+        <button class="filter-pill" data-filter="motion">Motion Graphics</button>
+        <button class="filter-pill" data-filter="thumbnails">Thumbnails</button>
+      </div>
+
+      <div class="grid grid--work" id="workGrid">
+        <!-- Project cards injected with same markup repeated; written statically for clarity -->
+
+        <article class="project-card span-2" data-category="long-form" data-reveal
+          data-title="Northwind Tech — Channel Overhaul"
+          data-desc="A full retention rebuild for a mid-size tech review channel: re-paced edits, stronger hooks and a consistent chapter structure across 22 videos."
+          data-client="Northwind Tech" data-duration="8–14 min / video" data-tools="Premiere Pro, After Effects">
+          <img src="https://picsum.photos/seed/northwind/700/900" alt="Northwind Tech video thumbnail" loading="lazy">
+          <div class="project-card__overlay">
+            <span class="project-card__cat">Long-form</span>
+            <h3>Northwind Tech</h3>
+            <p>Channel overhaul · 22 episodes</p>
+            <span class="project-card__btn">View project →</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="commercial" data-reveal
+          data-title="Solstice Skincare — Launch Film"
+          data-desc="A 30-second hero film for a product launch, cut for both the brand site and paid social, with a colour grade matched to the packaging palette."
+          data-client="Solstice Skincare" data-duration="0:30" data-tools="Premiere Pro, After Effects">
+          <img src="https://picsum.photos/seed/solstice/700/560" alt="Solstice Skincare commercial thumbnail" loading="lazy">
+          <div class="project-card__overlay">
+            <span class="project-card__cat">Commercial</span>
+            <h3>Solstice Skincare</h3>
+            <p>Product launch film</p>
+            <span class="project-card__btn">View project →</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="long-form" data-reveal
+          data-title="Realtalk Podcast — Weekly Episodes"
+          data-desc="Ongoing weekly episode editing plus three short highlight clips per episode, built for a fast Monday-morning turnaround."
+          data-client="Realtalk Podcast" data-duration="45–70 min / episode" data-tools="Premiere Pro">
+          <img src="https://picsum.photos/seed/realtalk/700/560" alt="Realtalk Podcast thumbnail" loading="lazy">
+          <div class="project-card__overlay">
+            <span class="project-card__cat">Long-form</span>
+            <h3>Realtalk Podcast</h3>
+            <p>Weekly episode + highlight reels</p>
+            <span class="project-card__btn">View project →</span>
+          </div>
+        </article>
+
+        <article class="project-card span-2" data-category="shorts" data-reveal
+          data-title="Fit by Mira — Daily Shorts"
+          data-desc="A daily short-form pipeline for a fitness creator — hook-first openers, on-screen captions and trend-aware sound design across 90+ clips."
+          data-client="Fit by Mira" data-duration="0:15–0:45" data-tools="CapCut, After Effects">
+          <img src="https://picsum.photos/seed/fitmira/700/900" alt="Fit by Mira shorts thumbnail" loading="lazy">
+          <div class="project-card__overlay">
+            <span class="project-card__cat">Shorts &amp; Reels</span>
+            <h3>Fit by Mira</h3>
+            <p>Daily short-form · 90+ clips</p>
+            <span class="project-card__btn">View project →</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="commercial" data-reveal
+          data-title="Voyage Travel Co — Brand Film"
+          data-desc="A two-minute cinematic brand story for a boutique travel agency, built from four days of drone and handheld footage."
+          data-client="Voyage Travel Co" data-duration="2:10" data-tools="Premiere Pro, Filmora">
+          <img src="https://picsum.photos/seed/voyage/700/560" alt="Voyage Travel Co brand film thumbnail" loading="lazy">
+          <div class="project-card__overlay">
+            <span class="project-card__cat">Commercial</span>
+            <h3>Voyage Travel Co</h3>
+            <p>Cinematic brand film</p>
+            <span class="project-card__btn">View project →</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="motion" data-reveal
+          data-title="Echo Beats — Lyric Music Video"
+          data-desc="A motion-typography driven lyric video synced frame-by-frame to the track's percussion, designed to double as a visualiser."
+          data-client="Echo Beats" data-duration="3:24" data-tools="Premiere Pro, After Effects">
+          <img src="https://picsum.photos/seed/echobeats/700/560" alt="Echo Beats music video thumbnail" loading="lazy">
+          <div class="project-card__overlay">
+            <span class="project-card__cat">Motion Graphics</span>
+            <h3>Echo Beats</h3>
+            <p>Lyric &amp; motion typography video</p>
+            <span class="project-card__btn">View project →</span>
+          </div>
+        </article>
+
+        <article class="project-card span-2" data-category="long-form" data-reveal
+          data-title="Founders' Table — Interview Series"
+          data-desc="Multi-cam interview editing for a founder-focused YouTube series, with motion-graphic lower-thirds and B-roll sourced per episode."
+          data-client="Founders' Table" data-duration="20–35 min / episode" data-tools="Premiere Pro, After Effects">
+          <img src="https://picsum.photos/seed/founderstable/700/900" alt="Founders' Table interview series thumbnail" loading="lazy">
+          <div class="project-card__overlay">
+            <span class="project-card__cat">Long-form</span>
+            <h3>Founders' Table</h3>
+            <p>Multi-cam interview series</p>
+            <span class="project-card__btn">View project →</span>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="thumbnails" data-reveal
+          data-title="Lumen Skincare — Thumbnail Set"
+          data-desc="A 12-thumbnail set designed to lift click-through rate across a back-catalogue relaunch, tested in three rounds against channel analytics."
+          data-client="Lumen Skincare" data-duration="12 thumbnails" data-tools="Photoshop">
+          <img src="https://picsum.photos/seed/lumen/700/560" alt="Lumen Skincare thumbnail set" loading="lazy">
+          <div class="project-card__overlay">
+            <span class="project-card__cat">Thumbnails</span>
+            <h3>Lumen Skincare</h3>
+            <p>High-CTR thumbnail set</p>
+            <span class="project-card__btn">View project →</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED CASE STUDY ============ -->
+  <section class="section section--alt" id="case-study">
+    <div class="wrap case">
+      <p class="eyebrow" data-tc="00:02:48:20">Case study</p>
+      <h2 class="section__title" data-reveal>Northwind Tech: 40K → 310K subscribers in five months</h2>
+
+      <div class="case__grid">
+        <div class="case__media tilt" data-reveal>
+          <img src="https://picsum.photos/seed/northwind-case/1000/760" alt="Northwind Tech case study still" loading="lazy">
+        </div>
+
+        <div class="case__body">
+          <div class="case__block" data-reveal>
+            <h3>Challenge</h3>
+            <p>Northwind Tech had strong filming quality but a 31% average view duration — viewers
+            weren't sticking around past the intro, and growth had plateaued for two quarters.</p>
+          </div>
+          <div class="case__block" data-reveal>
+            <h3>Process</h3>
+            <p>I rebuilt the edit structure around a cold-open hook, cut intros from 45s to 8s, added
+            pattern interrupts every 20–30 seconds, and introduced a consistent chapter system.</p>
+          </div>
+          <div class="case__block" data-reveal>
+            <h3>Solution</h3>
+            <p>Twenty-two episodes were re-paced over five months with a repeatable template the
+            channel could keep using after our engagement ended.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="case__results" data-reveal>
+        <div class="result"><span class="counter" data-count="675" data-suffix="%">0</span><small>Subscriber growth</small></div>
+        <div class="result"><span class="counter" data-count="64" data-suffix="%">0</span><small>Avg. view duration ↑</small></div>
+        <div class="result"><span class="counter" data-count="21" data-decimal="1" data-suffix="×">0</span><small>Click-through rate</small></div>
+        <div class="result"><span class="counter" data-count="22">0</span><small>Episodes delivered</small></div>
+      </div>
+
+      <div class="case__compare" data-reveal>
+        <div class="compare-row">
+          <span class="compare-row__label">Before</span>
+          <div class="compare-row__bar"><span data-width="31%"></span></div>
+          <span class="compare-row__value">31% retention</span>
+        </div>
+        <div class="compare-row">
+          <span class="compare-row__label">After</span>
+          <div class="compare-row__bar compare-row__bar--accent"><span data-width="51%"></span></div>
+          <span class="compare-row__value">51% retention</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section" id="testimonials">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow" data-tc="00:03:30:15">Testimonials</p>
+        <h2 class="section__title" data-reveal>Clients on working with me</h2>
+      </div>
+
+      <div class="testimonial-slider" data-reveal>
+        <div class="testimonial-track" id="testiTrack">
+          <article class="testimonial-card glass">
+            <div class="testimonial-card__stars">★★★★★</div>
+            <p>"Our average view duration jumped within three episodes. Naman doesn't just trim
+            footage, he restructures the story so people stay."</p>
+            <div class="testimonial-card__who">
+              <img src="https://picsum.photos/seed/client-aria/100/100" alt="" loading="lazy">
+              <div><strong>Aria Sen</strong><small>Host, Northwind Tech</small></div>
+            </div>
+          </article>
+
+          <article class="testimonial-card glass">
+            <div class="testimonial-card__stars">★★★★★</div>
+            <p>"He turned around a 20-minute episode in under 48 hours, twice, without the quality
+            dropping. That reliability alone is worth the rate."</p>
+            <div class="testimonial-card__who">
+              <img src="https://picsum.photos/seed/client-devraj/100/100" alt="" loading="lazy">
+              <div><strong>Devraj Malhotra</strong><small>Marketing Director, Solstice Skincare</small></div>
+            </div>
+          </article>
+
+          <article class="testimonial-card glass">
+            <div class="testimonial-card__stars">★★★★★</div>
+            <p>"Naman edits our podcast like he's a fourth co-host — he knows which tangents are
+            funny and which ones need to go."</p>
+            <div class="testimonial-card__who">
+              <img src="https://picsum.photos/seed/client-noor/100/100" alt="" loading="lazy">
+              <div><strong>Noor Fatima</strong><small>Host, Realtalk Podcast</small></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="testimonial-dots" id="testiDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section section--alt" id="skills">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow" data-tc="00:04:02:08">Tools &amp; skills</p>
+        <h2 class="section__title" data-reveal>The toolkit behind every cut</h2>
+      </div>
+
+      <div class="skills-grid" data-reveal>
+        <div class="skill"><div class="skill__top"><span class="skill__mono">PR</span><span>Premiere Pro</span><span class="skill__pct">95%</span></div><div class="skill__bar"><span data-width="95%"></span></div></div>
+        <div class="skill"><div class="skill__top"><span class="skill__mono">AE</span><span>After Effects</span><span class="skill__pct">90%</span></div><div class="skill__bar"><span data-width="90%"></span></div></div>
+        <div class="skill"><div class="skill__top"><span class="skill__mono">CC</span><span>CapCut</span><span class="skill__pct">90%</span></div><div class="skill__bar"><span data-width="90%"></span></div></div>
+        <div class="skill"><div class="skill__top"><span class="skill__mono">PS</span><span>Photoshop</span><span class="skill__pct">80%</span></div><div class="skill__bar"><span data-width="80%"></span></div></div>
+        <div class="skill"><div class="skill__top"><span class="skill__mono">FM</span><span>Filmora</span><span class="skill__pct">70%</span></div><div class="skill__bar"><span data-width="70%"></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow" data-tc="00:04:35:00">Process</p>
+        <h2 class="section__title" data-reveal>From raw footage to final render</h2>
+      </div>
+
+      <div class="process-line" id="processLine" data-reveal>
+        <div class="process-line__track"><span class="process-line__fill" id="processFill"></span></div>
+        <div class="process-step">
+          <span class="process-step__time">Day 0</span>
+          <h3>Discovery</h3>
+          <p>We align on goals, audience and the channel's style before a single clip is touched.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-step__time">Day 1</span>
+          <h3>Planning</h3>
+          <p>Footage review, a rough structure, and a shot-list of graphics or sound needs.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-step__time">Day 2–4</span>
+          <h3>Editing</h3>
+          <p>The full cut — pacing, sound design, colour and motion graphics — built end to end.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-step__time">Day 5</span>
+          <h3>Revision</h3>
+          <p>You review the cut and send notes; I turn revisions around within 24 hours.</p>
+        </div>
+        <div class="process-step">
+          <span class="process-step__time">Day 6</span>
+          <h3>Delivery</h3>
+          <p>Final render, captions and platform-ready exports delivered to your drive.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PRICING ============ -->
+  <section class="section section--alt" id="pricing">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow" data-tc="00:05:10:18">Pricing</p>
+        <h2 class="section__title" data-reveal>Simple pricing, no surprises</h2>
+        <p class="section__sub" data-reveal>Per-video rates. Ongoing channels get a custom monthly quote.</p>
+      </div>
+
+      <div class="grid grid--pricing">
+        <article class="card pricing-card tilt" data-reveal>
+          <h3>Starter</h3>
+          <p class="pricing-card__price"><span>$150</span>/ video</p>
+          <p class="pricing-card__desc">For short, simple edits that just need a clean cut.</p>
+          <ul>
+            <li>Up to 10 minutes</li>
+            <li>Captions &amp; basic colour grade</li>
+            <li>2 rounds of revisions</li>
+            <li>3-day turnaround</li>
+          </ul>
+          <a href="#contact" class="btn btn--ghost btn--full magnetic">Get started</a>
+        </article>
+
+        <article class="card pricing-card pricing-card--highlight tilt" data-reveal>
+          <span class="pricing-card__badge">Most popular</span>
+          <h3>Professional</h3>
+          <p class="pricing-card__price"><span>$350</span>/ video</p>
+          <p class="pricing-card__desc">For creators who need pacing, sound and motion graphics.</p>
+          <ul>
+            <li>Up to 20 minutes</li>
+            <li>Motion graphics &amp; sound design</li>
+            <li>3 rounds of revisions</li>
+            <li>Thumbnail included</li>
+            <li>2-day turnaround</li>
+          </ul>
+          <a href="#contact" class="btn btn--primary btn--full magnetic">Get started</a>
+        </article>
+
+        <article class="card pricing-card tilt" data-reveal>
+          <h3>Premium</h3>
+          <p class="pricing-card__price"><span>$750</span>/ video</p>
+          <p class="pricing-card__desc">Full-service post-production with a dedicated editor.</p>
+          <ul>
+            <li>Unlimited length</li>
+            <li>Custom animation &amp; full sound design</li>
+            <li>Unlimited revisions</li>
+            <li>Priority delivery</li>
+            <li>Dedicated editor on call</li>
+          </ul>
+          <a href="#contact" class="btn btn--ghost btn--full magnetic">Get started</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section" id="faq">
+    <div class="wrap wrap--narrow">
+      <div class="section__head">
+        <p class="eyebrow" data-tc="00:05:48:02">FAQ</p>
+        <h2 class="section__title" data-reveal>Good to know</h2>
+      </div>
+
+      <div class="accordion" data-reveal>
+        <div class="accordion__item">
+          <button class="accordion__trigger">
+            What's the usual turnaround time?
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion__panel"><p>Most single videos are delivered in 2–4 business days depending on length and the package you choose. Rush delivery is available — ask when you reach out.</p></div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger">
+            How do I send you my footage?
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion__panel"><p>A shared Google Drive or Dropbox folder works best. For large RAW files, WeTransfer or a direct hard-drive handoff (India-based clients) is also fine.</p></div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger">
+            How many revisions are included?
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion__panel"><p>It depends on the tier — Starter includes 2 rounds, Professional 3, and Premium is unlimited. Extra revision rounds outside a plan are billed hourly.</p></div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger">
+            What file formats do you deliver?
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion__panel"><p>Platform-ready MP4 (H.264) by default. ProRes masters, vertical crops, and separate caption files are available on request at no extra cost.</p></div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger">
+            Can you handle rush orders?
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion__panel"><p>Yes — same-day and next-day turnarounds are available for an added rush fee, subject to current workload. Message me before booking to confirm availability.</p></div>
+        </div>
+        <div class="accordion__item">
+          <button class="accordion__trigger">
+            How do payments work?
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="accordion__panel"><p>50% upfront to begin, 50% on final delivery. Ongoing channel partners are billed monthly. I accept bank transfer, PayPal and Wise.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section section--alt" id="contact">
+    <div class="wrap contact__grid">
+      <div class="contact__intro">
+        <p class="eyebrow" data-tc="00:06:15:10">Contact</p>
+        <h2 class="section__title" data-reveal>Let's cut something great together</h2>
+        <p class="lede" data-reveal>Tell me about your channel or project — I usually reply within a day.</p>
+
+        <div class="contact__links" data-reveal>
+          <a href="mailto:yesyesnaman18@gmail.com" class="contact__link">
+            <span>Email</span><strong>yesyesnaman18@gmail.com</strong>
+          </a>
+          <a href="https://instagram.com/its_naman_tgr" target="_blank" rel="noopener" class="contact__link">
+            <span>Instagram</span><strong>@its_naman_tgr</strong>
+          </a>
+          <button type="button" class="contact__link contact__link--copy" data-copy="_Tigernk089">
+            <span>Discord</span><strong>_Tigernk089 <em>(tap to copy)</em></strong>
+          </button>
+        </div>
+
+        <div class="map-placeholder" data-reveal>
+          <div class="map-placeholder__pin">📍</div>
+          <strong>India</strong>
+          <small>Remote — working with clients worldwide</small>
+        </div>
+      </div>
+
+      <form class="contact__form" id="contactForm" data-reveal novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+          <span class="field__error" id="err-name"></span>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+          <span class="field__error" id="err-email"></span>
+        </div>
+        <div class="field">
+          <label for="phone">Phone / WhatsApp <small>(optional)</small></label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+91 00000 00000">
+        </div>
+        <fieldset class="field">
+          <legend>What do you need? <small>(check all that apply)</small></legend>
+          <div class="checkbox-group">
+            <label class="checkbox"><input type="checkbox" name="services" value="Long-form YouTube editing"><span>Long-form YouTube editing</span></label>
+            <label class="checkbox"><input type="checkbox" name="services" value="Shorts &amp; Reels"><span>Shorts &amp; Reels</span></label>
+            <label class="checkbox"><input type="checkbox" name="services" value="Motion graphics &amp; titles"><span>Motion graphics &amp; titles</span></label>
+            <label class="checkbox"><input type="checkbox" name="services" value="Thumbnail design"><span>Thumbnail design</span></label>
+            <label class="checkbox"><input type="checkbox" name="services" value="Podcast / commercial editing"><span>Podcast / commercial editing</span></label>
+            <label class="checkbox"><input type="checkbox" name="services" value="Color &amp; sound design"><span>Color &amp; sound design</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="budget">Budget</label>
+          <select id="budget" name="budget">
+            <option>Under $200</option>
+            <option>$200 – $500</option>
+            <option>$500 – $1,000</option>
+            <option>$1,000+</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Project details</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+          <span class="field__error" id="err-message"></span>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full magnetic">
+          <span class="btn__label">Send message</span>
+        </button>
+        <p class="contact__note">Opens your email client with everything pre-filled — nothing is sent automatically.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <a href="#hero" class="nav__logo">NK<span>.</span></a>
+      <p>Designed and built with intention.</p>
+    </div>
+    <ul class="footer__links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="footer__social">
+      <a href="https://instagram.com/its_naman_tgr" target="_blank" rel="noopener">Instagram</a>
+      <button type="button" class="contact__link--copy" data-copy="_Tigernk089">Discord</button>
+      <a href="mailto:yesyesnaman18@gmail.com">Email</a>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <span>© <span id="year"></span> Naman Kumar. All rights reserved.</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<!-- ============ LIGHTBOX MODAL ============ -->
+<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal__backdrop" id="modalBackdrop"></div>
+  <div class="modal__panel">
+    <button class="modal__close" id="modalClose" aria-label="Close">✕</button>
+    <img src="" alt="" id="modalImg">
+    <div class="modal__body">
+      <span class="modal__cat" id="modalCat"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <div class="modal__meta">
+        <div><small>Client</small><strong id="modalClient"></strong></div>
+        <div><small>Duration</small><strong id="modalDuration"></strong></div>
+        <div><small>Tools</small><strong id="modalTools"></strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
